@@ -1,8 +1,9 @@
+import Heading from "@/components/Heading";
 
 export default function AboutPage() {
     return (
       <>
-        <h1>Abouts</h1>
+        <Heading>Abouts</Heading>
         <p>Here we list all the Abouts.</p>
       </>
     );

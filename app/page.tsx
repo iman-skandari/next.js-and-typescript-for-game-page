@@ -1,9 +1,9 @@
-
+import Heading from "@/components/Heading"
 
 export default function HomePage() {
   return (
     <>
-      <h1>Im a Gamer</h1>
+      <Heading>Indie Gamer</Heading>
       <p>Only the best Games, reviewed for you.</p>
     </>
   );

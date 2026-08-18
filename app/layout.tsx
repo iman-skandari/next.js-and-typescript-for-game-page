@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
+import Navbar from "../components/Navbar"
 import { ReactNode } from "react";
-
+import "./globals.css";
 
 interface LayoutProps {
-  children:ReactNode;
+  children: ReactNode;
 }
 
 const geistSans = Geist({
@@ -29,15 +29,18 @@ export default function RootLayout({ children }: LayoutProps) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="bg-orange-50 flex flex-col px-4 py-2 min-h-screen">
         <header>
-          [header]
+          <Navbar />
         </header>
-        <main>
+        <main className="grow py-3 ">
           {children}
         </main>
-        <footer>
-          [footer]
+        <footer className="border-t py-3 text-center text-xs">
+          Game Data and Images Courtesy of {' '}
+          <a href="https://rawg.io/" target="_blank"
+            className="text-orange-800 hover:underline ">
+            RAWG</a>
         </footer>
 
 
