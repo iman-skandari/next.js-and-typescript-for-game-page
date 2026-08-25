@@ -1,6 +1,11 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
 
+@theme {
+  --font-sans: var(--font-exo2), sans-serif;
+  --font-orbitron: var(--font-orbitron), sans-serif;
+}
 
 body{
     font-family: sans-serif;

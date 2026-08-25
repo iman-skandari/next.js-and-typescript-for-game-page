@@ -1,5 +1,7 @@
-export default function Heading({children}) {
+import { orbitron } from "@/app/font"
+
+export default function Heading({ children }) {
     return (
-        <h1 className="font-bold pb-3 text-2xl "> {children} </h1>
+        <h1 className={`font-bold pb-3 text-2xl ${orbitron.className}`}> {children} </h1>
     )
 }

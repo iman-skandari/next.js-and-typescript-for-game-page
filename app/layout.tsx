@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Navbar from "../components/Navbar"
 import { ReactNode } from "react";
+import { orbitron , exo2 } from "./font";
 import "./globals.css";
 
 interface LayoutProps {
@@ -27,7 +28,7 @@ export default function RootLayout({ children }: LayoutProps) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`  ${exo2.variable} ${orbitron.variable} `}
     >
       <body className="bg-orange-50 flex flex-col px-4 py-2 min-h-screen">
         <header>
@@ -36,7 +37,7 @@ export default function RootLayout({ children }: LayoutProps) {
         <main className="grow py-3 ">
           {children}
         </main>
-        <footer className="border-t py-3 text-center text-xs">
+        <footer className="border-t py-3 text-center text-slate-500 text-xs">
           Game Data and Images Courtesy of {' '}
           <a href="https://rawg.io/" target="_blank"
             className="text-orange-800 hover:underline ">

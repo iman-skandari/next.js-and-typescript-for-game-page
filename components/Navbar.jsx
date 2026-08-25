@@ -1,3 +1,4 @@
+import { orbitron } from "@/app/font";
 import Link from "next/link";
 
 export default function Navbar() {
@@ -6,11 +7,11 @@ export default function Navbar() {
             <ul className="flex gap-2 ">
                 <li>
                     <Link href="/"
-                        className="text-orange-800 hover:underline ">
-                        Home
+                        className= {`text-orange-800 font-bold hover:underline ${orbitron.className} `}>
+                        Indier Game
                     </Link>
                 </li>
-                <li>
+                <li className="ml-auto">
                     <Link href="/reviews"
                         className="text-orange-800 hover:underline ">
                         Reviews
