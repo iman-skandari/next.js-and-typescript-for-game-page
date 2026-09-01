@@ -5,6 +5,13 @@ import path from "node:path";
 import { marked } from "marked";
 
 
+//todo  getFeaturedReview//
+export async function getFeaturedReview() {
+    const reviews = await getReviews()
+    return reviews[0]
+}
+
+
 export async function getReview(slug) {
     const filePath = path.join(process.cwd(), `content/reviews/${slug}.md`);
     const text = await readFile(filePath, "utf8");
@@ -15,17 +22,20 @@ export async function getReview(slug) {
 }
 
 export async function getReviews() {
-    const reviewsDir = path.join(process.cwd(), "content/reviews");
-    const files = await readdir(reviewsDir);
-    const slugs = files.filter(file => file.endsWith(".md"))
-        .map((file) =>
-            file.slice(0, -'.md'.length));
+    const slugs = await getSlugs()
     const reviews = [];
     for (const slug of slugs) {
         const review = await getReview(slug);
         reviews.push(review)
     }
-
-
+    //todo sort reviews by most recent first//
+    reviews.sort((a, b) => b.date.localeCompare(a.date))
     return reviews;
+}
+export async function getSlugs() {
+    const reviewsDir = path.join(process.cwd(), "content/reviews");
+    const files = await readdir(reviewsDir);
+    return files.filter(file => file.endsWith(".md"))
+        .map((file) =>
+            file.slice(0, -'.md'.length));
 }
