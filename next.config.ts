@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  output: 'export',
+  /* بقیه تنظیمات رو اینجا بنویس */
 };
 
 export default nextConfig;
