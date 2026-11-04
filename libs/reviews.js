@@ -3,7 +3,10 @@ import { readdir, readFile } from "node:fs/promises";
 import matter from "gray-matter";
 import path from "node:path";
 import { marked } from "marked";
+import qs from 'qs'
 
+
+const CMS_URL = 'http://localhost:1337'
 
 //todo  getFeaturedReview//
 export async function getFeaturedReview() {
@@ -22,15 +25,34 @@ export async function getReview(slug) {
 }
 
 export async function getReviews() {
-    const slugs = await getSlugs()
-    const reviews = [];
-    for (const slug of slugs) {
-        const review = await getReview(slug);
-        reviews.push(review)
-    }
-    //todo sort reviews by most recent first//
-    reviews.sort((a, b) => b.date.localeCompare(a.date))
-    return reviews;
+    const url = `${CMS_URL}/api/reviews?` + qs.stringify({
+        fields: ['slug', 'title', 'subtitle', 'publishedAt'],
+        populate: { image: { fields: ['url'] } },
+        pagination: { pageSize: 6 },
+        sort: ['publishedAt:desc']
+    }, { encodeValuesOnly: true });
+    console.log("getReviews:", url);
+
+    const response = await fetch(url);
+    const { data } = await response.json();
+    return data.map(({ attributes }) => ({
+        slug: attributes.slug,
+        title: attributes.title,
+        date: attributes.publishedAt.slice(0, 'yyyy-mm-dd'.length),
+        image: CMS_URL + attributes.image.data.attributes.url,
+
+    }));
+
+
+    // const slugs = await getSlugs()
+    // const reviews = [];
+    // for (const slug of slugs) {
+    //     const review = await getReview(slug);
+    //     reviews.push(review)
+    // }
+    // //todo sort reviews by most recent first//
+    // reviews.sort((a, b) => b.date.localeCompare(a.date))
+    // return reviews;
 }
 export async function getSlugs() {
     const reviewsDir = path.join(process.cwd(), "content/reviews");
